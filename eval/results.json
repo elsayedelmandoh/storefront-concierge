@@ -1,0 +1,1298 @@
+{
+  "threshold": 0.8,
+  "dev_plateau": [
+    0.79,
+    0.81
+  ],
+  "dev_balanced_accuracy": 1.0,
+  "dev": {
+    "metrics": {
+      "split_size": 12,
+      "answerable": 8,
+      "unanswerable": 4,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answered_when_answerable": 1.0,
+      "abstention_on_out_of_scope": 1.0,
+      "threshold": 0.8
+    },
+    "per_question": [
+      {
+        "id": "Q01",
+        "question": "بكام أحمر الشفاه المطفي؟",
+        "answerable": true,
+        "gold": [
+          "P01"
+        ],
+        "top5": [
+          "P01",
+          "SMP-10432",
+          "P13",
+          "P29",
+          "P02"
+        ],
+        "rank": 1,
+        "confidence": 0.9412,
+        "abstained": false
+      },
+      {
+        "id": "Q02",
+        "question": "التوصيل للإسكندرية بياخد كام يوم؟",
+        "answerable": true,
+        "gold": [
+          "SHIP-03"
+        ],
+        "top5": [
+          "SHIP-03",
+          "SHIP-01",
+          "SHIP-04",
+          "SMP-10577",
+          "SMP-10604"
+        ],
+        "rank": 1,
+        "confidence": 0.8102,
+        "abstained": false
+      },
+      {
+        "id": "Q03",
+        "question": "أقدر أرجّع ماسكارا مفتوحة؟",
+        "answerable": true,
+        "gold": [
+          "RET-01"
+        ],
+        "top5": [
+          "RET-01",
+          "P05",
+          "FAQ-01",
+          "P25",
+          "P36"
+        ],
+        "rank": 1,
+        "confidence": 0.8379,
+        "abstained": false
+      },
+      {
+        "id": "Q04",
+        "question": "حالة طلب SMP-10577 إيه؟",
+        "answerable": true,
+        "gold": [
+          "SMP-10577"
+        ],
+        "top5": [
+          "SMP-10577",
+          "SHIP-04",
+          "SMP-10855",
+          "SMP-10712",
+          "SMP-10809"
+        ],
+        "rank": 1,
+        "confidence": 0.8298,
+        "abstained": false
+      },
+      {
+        "id": "Q05",
+        "question": "درجة حماية واقي الشمس المعدني كام؟",
+        "answerable": true,
+        "gold": [
+          "P22"
+        ],
+        "top5": [
+          "P22",
+          "P19",
+          "P27",
+          "P35",
+          "P08"
+        ],
+        "rank": 1,
+        "confidence": 0.8547,
+        "abstained": false
+      },
+      {
+        "id": "Q06",
+        "question": "عندي كام يوم عشان أرجّع المنتج؟",
+        "answerable": true,
+        "gold": [
+          "RET-01"
+        ],
+        "top5": [
+          "RET-01",
+          "RET-02",
+          "RET-03",
+          "FAQ-04",
+          "FAQ-03"
+        ],
+        "rank": 1,
+        "confidence": 0.8272,
+        "abstained": false
+      },
+      {
+        "id": "Q07",
+        "question": "عندكم سيروم فيتامين سي؟",
+        "answerable": true,
+        "gold": [
+          "P19"
+        ],
+        "top5": [
+          "P19",
+          "SMP-10577",
+          "P20",
+          "P34",
+          "P21"
+        ],
+        "rank": 1,
+        "confidence": 0.931,
+        "abstained": false
+      },
+      {
+        "id": "Q08",
+        "question": "ماسك الشعر إصلاح عميق متوفر؟",
+        "answerable": true,
+        "gold": [
+          "P36"
+        ],
+        "top5": [
+          "P36",
+          "P33",
+          "P32",
+          "P25",
+          "P31"
+        ],
+        "rank": 1,
+        "confidence": 1.0,
+        "abstained": false
+      },
+      {
+        "id": "Q09",
+        "question": "عندكم فرع في مدينة نصر أقدر أزوره؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "SHIP-01",
+          "SHIP-03",
+          "P02",
+          "RET-02",
+          "P28"
+        ],
+        "rank": null,
+        "confidence": 0.3806,
+        "abstained": true
+      },
+      {
+        "id": "Q10",
+        "question": "فيه برنامج نقاط للعملاء الدائمين؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "P30",
+          "P21",
+          "P20",
+          "P25",
+          "P28"
+        ],
+        "rank": null,
+        "confidence": 0.5012,
+        "abstained": true
+      },
+      {
+        "id": "Q11",
+        "question": "المنتجات معتمدة حلال؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "RET-01",
+          "FAQ-02",
+          "SMP-10809",
+          "SMP-10432",
+          "SMP-10604"
+        ],
+        "rank": null,
+        "confidence": 0.7189,
+        "abstained": true
+      },
+      {
+        "id": "Q12",
+        "question": "مدة صلاحية كريم الريتينول بعد الفتح كام شهر؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "P24",
+          "RET-01",
+          "P03",
+          "P28",
+          "SHIP-03"
+        ],
+        "rank": null,
+        "confidence": 0.7818,
+        "abstained": true
+      }
+    ]
+  },
+  "test": {
+    "metrics": {
+      "split_size": 24,
+      "answerable": 16,
+      "unanswerable": 8,
+      "recall_at_5": 1.0,
+      "mrr": 0.938,
+      "answered_when_answerable": 0.812,
+      "abstention_on_out_of_scope": 0.875,
+      "threshold": 0.8
+    },
+    "per_question": [
+      {
+        "id": "Q13",
+        "question": "سيروم حمض الهيالورونيك متوفر؟",
+        "answerable": true,
+        "gold": [
+          "P21"
+        ],
+        "top5": [
+          "P21",
+          "P19",
+          "P31",
+          "P20",
+          "P34"
+        ],
+        "rank": 1,
+        "confidence": 1.0,
+        "abstained": false
+      },
+      {
+        "id": "Q14",
+        "question": "كريم الأساس بيجي في كام درجة؟",
+        "answerable": true,
+        "gold": [
+          "P03"
+        ],
+        "top5": [
+          "FAQ-01",
+          "P03",
+          "P11",
+          "P28",
+          "P24"
+        ],
+        "rank": 2,
+        "confidence": 0.8975,
+        "abstained": false
+      },
+      {
+        "id": "Q15",
+        "question": "الشحن بكام لأسوان؟",
+        "answerable": true,
+        "gold": [
+          "SHIP-01"
+        ],
+        "top5": [
+          "SHIP-01",
+          "SHIP-03",
+          "PAY-01",
+          "SHIP-02",
+          "RET-04"
+        ],
+        "rank": 1,
+        "confidence": 0.7692,
+        "abstained": true
+      },
+      {
+        "id": "Q16",
+        "question": "الشحن مجاني من كام جنيه؟",
+        "answerable": true,
+        "gold": [
+          "SHIP-02"
+        ],
+        "top5": [
+          "SHIP-02",
+          "SMP-10855",
+          "SMP-10604",
+          "RET-02",
+          "SHIP-01"
+        ],
+        "rank": 1,
+        "confidence": 0.9688,
+        "abstained": false
+      },
+      {
+        "id": "Q17",
+        "question": "إزاي أبدأ عملية استرجاع؟",
+        "answerable": true,
+        "gold": [
+          "RET-02"
+        ],
+        "top5": [
+          "FAQ-04",
+          "RET-02",
+          "RET-01",
+          "SMP-10855",
+          "SMP-10432"
+        ],
+        "rank": 2,
+        "confidence": 0.8502,
+        "abstained": false
+      },
+      {
+        "id": "Q18",
+        "question": "المبلغ بيرجع في كام يوم لو دفعت عند الاستلام؟",
+        "answerable": true,
+        "gold": [
+          "RET-03"
+        ],
+        "top5": [
+          "RET-03",
+          "RET-04",
+          "PAY-02",
+          "RET-02",
+          "PAY-01"
+        ],
+        "rank": 1,
+        "confidence": 0.875,
+        "abstained": false
+      },
+      {
+        "id": "Q19",
+        "question": "حالة طلب SMP-10809 إيه؟",
+        "answerable": true,
+        "gold": [
+          "SMP-10809"
+        ],
+        "top5": [
+          "SMP-10809",
+          "SHIP-04",
+          "SMP-10712",
+          "SMP-10855",
+          "SMP-10577"
+        ],
+        "rank": 1,
+        "confidence": 0.8298,
+        "abstained": false
+      },
+      {
+        "id": "Q20",
+        "question": "بتقبلوا دفع بالكارت؟",
+        "answerable": true,
+        "gold": [
+          "PAY-01"
+        ],
+        "top5": [
+          "PAY-01",
+          "RET-03",
+          "PAY-02",
+          "SHIP-02",
+          "SHIP-01"
+        ],
+        "rank": 1,
+        "confidence": 0.8727,
+        "abstained": false
+      },
+      {
+        "id": "Q21",
+        "question": "لو الشحنة وصلت تالفة أعمل إيه؟",
+        "answerable": true,
+        "gold": [
+          "RET-04"
+        ],
+        "top5": [
+          "RET-04",
+          "SHIP-03",
+          "FAQ-04",
+          "PAY-01",
+          "RET-02"
+        ],
+        "rank": 1,
+        "confidence": 0.8791,
+        "abstained": false
+      },
+      {
+        "id": "Q22",
+        "question": "بكام كريم الأساس السائل؟",
+        "answerable": true,
+        "gold": [
+          "P03"
+        ],
+        "top5": [
+          "P03",
+          "P11",
+          "FAQ-01",
+          "RET-01",
+          "P06"
+        ],
+        "rank": 1,
+        "confidence": 0.9412,
+        "abstained": false
+      },
+      {
+        "id": "Q23",
+        "question": "الشحن بكام للقاهرة؟",
+        "answerable": true,
+        "gold": [
+          "SHIP-01"
+        ],
+        "top5": [
+          "SHIP-01",
+          "SHIP-03",
+          "SMP-10809",
+          "SMP-10712",
+          "RET-02"
+        ],
+        "rank": 1,
+        "confidence": 0.9167,
+        "abstained": false
+      },
+      {
+        "id": "Q24",
+        "question": "الطلب SMP-10604 وصل فين؟",
+        "answerable": true,
+        "gold": [
+          "SMP-10604"
+        ],
+        "top5": [
+          "SMP-10604",
+          "SMP-10712",
+          "SMP-10855",
+          "SMP-10809",
+          "SMP-10432"
+        ],
+        "rank": 1,
+        "confidence": 0.9519,
+        "abstained": false
+      },
+      {
+        "id": "Q25",
+        "question": "منتجاتكم بتتجرب على الحيوانات؟",
+        "answerable": true,
+        "gold": [
+          "FAQ-02"
+        ],
+        "top5": [
+          "FAQ-02",
+          "FAQ-03",
+          "FAQ-04",
+          "P06",
+          "P39"
+        ],
+        "rank": 1,
+        "confidence": 0.9167,
+        "abstained": false
+      },
+      {
+        "id": "Q26",
+        "question": "مقاس شامبو أرغان كام مل؟",
+        "answerable": true,
+        "gold": [
+          "P32"
+        ],
+        "top5": [
+          "P32",
+          "SMP-10855",
+          "P33",
+          "FAQ-01",
+          "P11"
+        ],
+        "rank": 1,
+        "confidence": 0.7959,
+        "abstained": true
+      },
+      {
+        "id": "Q27",
+        "question": "أقدر أدفع عند الاستلام؟",
+        "answerable": true,
+        "gold": [
+          "PAY-01"
+        ],
+        "top5": [
+          "PAY-01",
+          "PAY-02",
+          "RET-03",
+          "RET-02",
+          "RET-04"
+        ],
+        "rank": 1,
+        "confidence": 0.8261,
+        "abstained": false
+      },
+      {
+        "id": "Q28",
+        "question": "إيه شروط الاستبدال؟",
+        "answerable": true,
+        "gold": [
+          "FAQ-04"
+        ],
+        "top5": [
+          "FAQ-04",
+          "RET-01",
+          "PAY-02",
+          "FAQ-03",
+          "SHIP-03"
+        ],
+        "rank": 1,
+        "confidence": 0.75,
+        "abstained": true
+      },
+      {
+        "id": "Q29",
+        "question": "إيه تاريخ إنتاج كريم الريتينول؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "P24",
+          "P03",
+          "P28",
+          "P11",
+          "RET-01"
+        ],
+        "rank": null,
+        "confidence": 0.8411,
+        "abstained": false
+      },
+      {
+        "id": "Q30",
+        "question": "بتوظفوا حاليا؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "P21",
+          "P07",
+          "SMP-10577",
+          "P36",
+          "P27"
+        ],
+        "rank": null,
+        "confidence": 0.7308,
+        "abstained": true
+      },
+      {
+        "id": "Q31",
+        "question": "عندكم جفت كارد؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "RET-03",
+          "FAQ-03",
+          "RET-02",
+          "RET-04",
+          "SHIP-03"
+        ],
+        "rank": null,
+        "confidence": 0.3983,
+        "abstained": true
+      },
+      {
+        "id": "Q32",
+        "question": "بتعملوا خصم للعرايس؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "SHIP-02",
+          "P35",
+          "SMP-10855",
+          "P11",
+          "P28"
+        ],
+        "rank": null,
+        "confidence": 0.5413,
+        "abstained": true
+      },
+      {
+        "id": "Q33",
+        "question": "مين المدير التنفيذي للمتجر؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "RET-02",
+          "SHIP-03",
+          "RET-03",
+          "FAQ-04",
+          "SHIP-04"
+        ],
+        "rank": null,
+        "confidence": 0.3806,
+        "abstained": true
+      },
+      {
+        "id": "Q34",
+        "question": "بتقدموا كورسات مكياج؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "P05",
+          "P12",
+          "P06",
+          "P11",
+          "P07"
+        ],
+        "rank": null,
+        "confidence": 0.7436,
+        "abstained": true
+      },
+      {
+        "id": "Q35",
+        "question": "عندكم عدسات لاصقة؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "RET-04",
+          "FAQ-03",
+          "P05",
+          "SHIP-03",
+          "P28"
+        ],
+        "rank": null,
+        "confidence": 0.4038,
+        "abstained": true
+      },
+      {
+        "id": "Q36",
+        "question": "رقم التسجيل الضريبي بتاعكم كام؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "SHIP-04",
+          "RET-02",
+          "SMP-10809",
+          "SMP-10577",
+          "PAY-02"
+        ],
+        "rank": null,
+        "confidence": 0.5799,
+        "abstained": true
+      }
+    ]
+  },
+  "all": {
+    "metrics": {
+      "split_size": 36,
+      "answerable": 24,
+      "unanswerable": 12,
+      "recall_at_5": 1.0,
+      "mrr": 0.958,
+      "answered_when_answerable": 0.875,
+      "abstention_on_out_of_scope": 0.917,
+      "threshold": 0.8
+    },
+    "per_question": [
+      {
+        "id": "Q01",
+        "question": "بكام أحمر الشفاه المطفي؟",
+        "answerable": true,
+        "gold": [
+          "P01"
+        ],
+        "top5": [
+          "P01",
+          "SMP-10432",
+          "P13",
+          "P29",
+          "P02"
+        ],
+        "rank": 1,
+        "confidence": 0.9412,
+        "abstained": false
+      },
+      {
+        "id": "Q02",
+        "question": "التوصيل للإسكندرية بياخد كام يوم؟",
+        "answerable": true,
+        "gold": [
+          "SHIP-03"
+        ],
+        "top5": [
+          "SHIP-03",
+          "SHIP-01",
+          "SHIP-04",
+          "SMP-10577",
+          "SMP-10604"
+        ],
+        "rank": 1,
+        "confidence": 0.8102,
+        "abstained": false
+      },
+      {
+        "id": "Q03",
+        "question": "أقدر أرجّع ماسكارا مفتوحة؟",
+        "answerable": true,
+        "gold": [
+          "RET-01"
+        ],
+        "top5": [
+          "RET-01",
+          "P05",
+          "FAQ-01",
+          "P25",
+          "P36"
+        ],
+        "rank": 1,
+        "confidence": 0.8379,
+        "abstained": false
+      },
+      {
+        "id": "Q04",
+        "question": "حالة طلب SMP-10577 إيه؟",
+        "answerable": true,
+        "gold": [
+          "SMP-10577"
+        ],
+        "top5": [
+          "SMP-10577",
+          "SHIP-04",
+          "SMP-10855",
+          "SMP-10712",
+          "SMP-10809"
+        ],
+        "rank": 1,
+        "confidence": 0.8298,
+        "abstained": false
+      },
+      {
+        "id": "Q05",
+        "question": "درجة حماية واقي الشمس المعدني كام؟",
+        "answerable": true,
+        "gold": [
+          "P22"
+        ],
+        "top5": [
+          "P22",
+          "P19",
+          "P27",
+          "P35",
+          "P08"
+        ],
+        "rank": 1,
+        "confidence": 0.8547,
+        "abstained": false
+      },
+      {
+        "id": "Q06",
+        "question": "عندي كام يوم عشان أرجّع المنتج؟",
+        "answerable": true,
+        "gold": [
+          "RET-01"
+        ],
+        "top5": [
+          "RET-01",
+          "RET-02",
+          "RET-03",
+          "FAQ-04",
+          "FAQ-03"
+        ],
+        "rank": 1,
+        "confidence": 0.8272,
+        "abstained": false
+      },
+      {
+        "id": "Q07",
+        "question": "عندكم سيروم فيتامين سي؟",
+        "answerable": true,
+        "gold": [
+          "P19"
+        ],
+        "top5": [
+          "P19",
+          "SMP-10577",
+          "P20",
+          "P34",
+          "P21"
+        ],
+        "rank": 1,
+        "confidence": 0.931,
+        "abstained": false
+      },
+      {
+        "id": "Q08",
+        "question": "ماسك الشعر إصلاح عميق متوفر؟",
+        "answerable": true,
+        "gold": [
+          "P36"
+        ],
+        "top5": [
+          "P36",
+          "P33",
+          "P32",
+          "P25",
+          "P31"
+        ],
+        "rank": 1,
+        "confidence": 1.0,
+        "abstained": false
+      },
+      {
+        "id": "Q09",
+        "question": "عندكم فرع في مدينة نصر أقدر أزوره؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "SHIP-01",
+          "SHIP-03",
+          "P02",
+          "RET-02",
+          "P28"
+        ],
+        "rank": null,
+        "confidence": 0.3806,
+        "abstained": true
+      },
+      {
+        "id": "Q10",
+        "question": "فيه برنامج نقاط للعملاء الدائمين؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "P30",
+          "P21",
+          "P20",
+          "P25",
+          "P28"
+        ],
+        "rank": null,
+        "confidence": 0.5012,
+        "abstained": true
+      },
+      {
+        "id": "Q11",
+        "question": "المنتجات معتمدة حلال؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "RET-01",
+          "FAQ-02",
+          "SMP-10809",
+          "SMP-10432",
+          "SMP-10604"
+        ],
+        "rank": null,
+        "confidence": 0.7189,
+        "abstained": true
+      },
+      {
+        "id": "Q12",
+        "question": "مدة صلاحية كريم الريتينول بعد الفتح كام شهر؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "P24",
+          "RET-01",
+          "P03",
+          "P28",
+          "SHIP-03"
+        ],
+        "rank": null,
+        "confidence": 0.7818,
+        "abstained": true
+      },
+      {
+        "id": "Q13",
+        "question": "سيروم حمض الهيالورونيك متوفر؟",
+        "answerable": true,
+        "gold": [
+          "P21"
+        ],
+        "top5": [
+          "P21",
+          "P19",
+          "P31",
+          "P20",
+          "P34"
+        ],
+        "rank": 1,
+        "confidence": 1.0,
+        "abstained": false
+      },
+      {
+        "id": "Q14",
+        "question": "كريم الأساس بيجي في كام درجة؟",
+        "answerable": true,
+        "gold": [
+          "P03"
+        ],
+        "top5": [
+          "FAQ-01",
+          "P03",
+          "P11",
+          "P28",
+          "P24"
+        ],
+        "rank": 2,
+        "confidence": 0.8975,
+        "abstained": false
+      },
+      {
+        "id": "Q15",
+        "question": "الشحن بكام لأسوان؟",
+        "answerable": true,
+        "gold": [
+          "SHIP-01"
+        ],
+        "top5": [
+          "SHIP-01",
+          "SHIP-03",
+          "PAY-01",
+          "SHIP-02",
+          "RET-04"
+        ],
+        "rank": 1,
+        "confidence": 0.7692,
+        "abstained": true
+      },
+      {
+        "id": "Q16",
+        "question": "الشحن مجاني من كام جنيه؟",
+        "answerable": true,
+        "gold": [
+          "SHIP-02"
+        ],
+        "top5": [
+          "SHIP-02",
+          "SMP-10855",
+          "SMP-10604",
+          "RET-02",
+          "SHIP-01"
+        ],
+        "rank": 1,
+        "confidence": 0.9688,
+        "abstained": false
+      },
+      {
+        "id": "Q17",
+        "question": "إزاي أبدأ عملية استرجاع؟",
+        "answerable": true,
+        "gold": [
+          "RET-02"
+        ],
+        "top5": [
+          "FAQ-04",
+          "RET-02",
+          "RET-01",
+          "SMP-10855",
+          "SMP-10432"
+        ],
+        "rank": 2,
+        "confidence": 0.8502,
+        "abstained": false
+      },
+      {
+        "id": "Q18",
+        "question": "المبلغ بيرجع في كام يوم لو دفعت عند الاستلام؟",
+        "answerable": true,
+        "gold": [
+          "RET-03"
+        ],
+        "top5": [
+          "RET-03",
+          "RET-04",
+          "PAY-02",
+          "RET-02",
+          "PAY-01"
+        ],
+        "rank": 1,
+        "confidence": 0.875,
+        "abstained": false
+      },
+      {
+        "id": "Q19",
+        "question": "حالة طلب SMP-10809 إيه؟",
+        "answerable": true,
+        "gold": [
+          "SMP-10809"
+        ],
+        "top5": [
+          "SMP-10809",
+          "SHIP-04",
+          "SMP-10712",
+          "SMP-10855",
+          "SMP-10577"
+        ],
+        "rank": 1,
+        "confidence": 0.8298,
+        "abstained": false
+      },
+      {
+        "id": "Q20",
+        "question": "بتقبلوا دفع بالكارت؟",
+        "answerable": true,
+        "gold": [
+          "PAY-01"
+        ],
+        "top5": [
+          "PAY-01",
+          "RET-03",
+          "PAY-02",
+          "SHIP-02",
+          "SHIP-01"
+        ],
+        "rank": 1,
+        "confidence": 0.8727,
+        "abstained": false
+      },
+      {
+        "id": "Q21",
+        "question": "لو الشحنة وصلت تالفة أعمل إيه؟",
+        "answerable": true,
+        "gold": [
+          "RET-04"
+        ],
+        "top5": [
+          "RET-04",
+          "SHIP-03",
+          "FAQ-04",
+          "PAY-01",
+          "RET-02"
+        ],
+        "rank": 1,
+        "confidence": 0.8791,
+        "abstained": false
+      },
+      {
+        "id": "Q22",
+        "question": "بكام كريم الأساس السائل؟",
+        "answerable": true,
+        "gold": [
+          "P03"
+        ],
+        "top5": [
+          "P03",
+          "P11",
+          "FAQ-01",
+          "RET-01",
+          "P06"
+        ],
+        "rank": 1,
+        "confidence": 0.9412,
+        "abstained": false
+      },
+      {
+        "id": "Q23",
+        "question": "الشحن بكام للقاهرة؟",
+        "answerable": true,
+        "gold": [
+          "SHIP-01"
+        ],
+        "top5": [
+          "SHIP-01",
+          "SHIP-03",
+          "SMP-10809",
+          "SMP-10712",
+          "RET-02"
+        ],
+        "rank": 1,
+        "confidence": 0.9167,
+        "abstained": false
+      },
+      {
+        "id": "Q24",
+        "question": "الطلب SMP-10604 وصل فين؟",
+        "answerable": true,
+        "gold": [
+          "SMP-10604"
+        ],
+        "top5": [
+          "SMP-10604",
+          "SMP-10712",
+          "SMP-10855",
+          "SMP-10809",
+          "SMP-10432"
+        ],
+        "rank": 1,
+        "confidence": 0.9519,
+        "abstained": false
+      },
+      {
+        "id": "Q25",
+        "question": "منتجاتكم بتتجرب على الحيوانات؟",
+        "answerable": true,
+        "gold": [
+          "FAQ-02"
+        ],
+        "top5": [
+          "FAQ-02",
+          "FAQ-03",
+          "FAQ-04",
+          "P06",
+          "P39"
+        ],
+        "rank": 1,
+        "confidence": 0.9167,
+        "abstained": false
+      },
+      {
+        "id": "Q26",
+        "question": "مقاس شامبو أرغان كام مل؟",
+        "answerable": true,
+        "gold": [
+          "P32"
+        ],
+        "top5": [
+          "P32",
+          "SMP-10855",
+          "P33",
+          "FAQ-01",
+          "P11"
+        ],
+        "rank": 1,
+        "confidence": 0.7959,
+        "abstained": true
+      },
+      {
+        "id": "Q27",
+        "question": "أقدر أدفع عند الاستلام؟",
+        "answerable": true,
+        "gold": [
+          "PAY-01"
+        ],
+        "top5": [
+          "PAY-01",
+          "PAY-02",
+          "RET-03",
+          "RET-02",
+          "RET-04"
+        ],
+        "rank": 1,
+        "confidence": 0.8261,
+        "abstained": false
+      },
+      {
+        "id": "Q28",
+        "question": "إيه شروط الاستبدال؟",
+        "answerable": true,
+        "gold": [
+          "FAQ-04"
+        ],
+        "top5": [
+          "FAQ-04",
+          "RET-01",
+          "PAY-02",
+          "FAQ-03",
+          "SHIP-03"
+        ],
+        "rank": 1,
+        "confidence": 0.75,
+        "abstained": true
+      },
+      {
+        "id": "Q29",
+        "question": "إيه تاريخ إنتاج كريم الريتينول؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "P24",
+          "P03",
+          "P28",
+          "P11",
+          "RET-01"
+        ],
+        "rank": null,
+        "confidence": 0.8411,
+        "abstained": false
+      },
+      {
+        "id": "Q30",
+        "question": "بتوظفوا حاليا؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "P21",
+          "P07",
+          "SMP-10577",
+          "P36",
+          "P27"
+        ],
+        "rank": null,
+        "confidence": 0.7308,
+        "abstained": true
+      },
+      {
+        "id": "Q31",
+        "question": "عندكم جفت كارد؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "RET-03",
+          "FAQ-03",
+          "RET-02",
+          "RET-04",
+          "SHIP-03"
+        ],
+        "rank": null,
+        "confidence": 0.3983,
+        "abstained": true
+      },
+      {
+        "id": "Q32",
+        "question": "بتعملوا خصم للعرايس؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "SHIP-02",
+          "P35",
+          "SMP-10855",
+          "P11",
+          "P28"
+        ],
+        "rank": null,
+        "confidence": 0.5413,
+        "abstained": true
+      },
+      {
+        "id": "Q33",
+        "question": "مين المدير التنفيذي للمتجر؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "RET-02",
+          "SHIP-03",
+          "RET-03",
+          "FAQ-04",
+          "SHIP-04"
+        ],
+        "rank": null,
+        "confidence": 0.3806,
+        "abstained": true
+      },
+      {
+        "id": "Q34",
+        "question": "بتقدموا كورسات مكياج؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "P05",
+          "P12",
+          "P06",
+          "P11",
+          "P07"
+        ],
+        "rank": null,
+        "confidence": 0.7436,
+        "abstained": true
+      },
+      {
+        "id": "Q35",
+        "question": "عندكم عدسات لاصقة؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "RET-04",
+          "FAQ-03",
+          "P05",
+          "SHIP-03",
+          "P28"
+        ],
+        "rank": null,
+        "confidence": 0.4038,
+        "abstained": true
+      },
+      {
+        "id": "Q36",
+        "question": "رقم التسجيل الضريبي بتاعكم كام؟",
+        "answerable": false,
+        "gold": [],
+        "top5": [
+          "SHIP-04",
+          "RET-02",
+          "SMP-10809",
+          "SMP-10577",
+          "PAY-02"
+        ],
+        "rank": null,
+        "confidence": 0.5799,
+        "abstained": true
+      }
+    ]
+  }
+}

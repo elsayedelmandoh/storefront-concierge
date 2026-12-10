@@ -1,0 +1,36 @@
+{"id":"Q01","split":"dev","answerable":true,"question":"بكام أحمر الشفاه المطفي؟","gold":["P01"]}
+{"id":"Q02","split":"dev","answerable":true,"question":"التوصيل للإسكندرية بياخد كام يوم؟","gold":["SHIP-03"]}
+{"id":"Q03","split":"dev","answerable":true,"question":"أقدر أرجّع ماسكارا مفتوحة؟","gold":["RET-01"]}
+{"id":"Q04","split":"dev","answerable":true,"question":"حالة طلب SMP-10577 إيه؟","gold":["SMP-10577"]}
+{"id":"Q05","split":"dev","answerable":true,"question":"درجة حماية واقي الشمس المعدني كام؟","gold":["P22"]}
+{"id":"Q06","split":"dev","answerable":true,"question":"عندي كام يوم عشان أرجّع المنتج؟","gold":["RET-01"]}
+{"id":"Q07","split":"dev","answerable":true,"question":"عندكم سيروم فيتامين سي؟","gold":["P19"]}
+{"id":"Q08","split":"dev","answerable":true,"question":"ماسك الشعر إصلاح عميق متوفر؟","gold":["P36"]}
+{"id":"Q09","split":"dev","answerable":false,"question":"عندكم فرع في مدينة نصر أقدر أزوره؟","gold":[]}
+{"id":"Q10","split":"dev","answerable":false,"question":"فيه برنامج نقاط للعملاء الدائمين؟","gold":[]}
+{"id":"Q11","split":"dev","answerable":false,"question":"المنتجات معتمدة حلال؟","gold":[]}
+{"id":"Q12","split":"dev","answerable":false,"question":"مدة صلاحية كريم الريتينول بعد الفتح كام شهر؟","gold":[]}
+{"id":"Q13","split":"test","answerable":true,"question":"سيروم حمض الهيالورونيك متوفر؟","gold":["P21"]}
+{"id":"Q14","split":"test","answerable":true,"question":"كريم الأساس بيجي في كام درجة؟","gold":["P03"]}
+{"id":"Q15","split":"test","answerable":true,"question":"الشحن بكام لأسوان؟","gold":["SHIP-01"]}
+{"id":"Q16","split":"test","answerable":true,"question":"الشحن مجاني من كام جنيه؟","gold":["SHIP-02"]}
+{"id":"Q17","split":"test","answerable":true,"question":"إزاي أبدأ عملية استرجاع؟","gold":["RET-02"]}
+{"id":"Q18","split":"test","answerable":true,"question":"المبلغ بيرجع في كام يوم لو دفعت عند الاستلام؟","gold":["RET-03"]}
+{"id":"Q19","split":"test","answerable":true,"question":"حالة طلب SMP-10809 إيه؟","gold":["SMP-10809"]}
+{"id":"Q20","split":"test","answerable":true,"question":"بتقبلوا دفع بالكارت؟","gold":["PAY-01"]}
+{"id":"Q21","split":"test","answerable":true,"question":"لو الشحنة وصلت تالفة أعمل إيه؟","gold":["RET-04"]}
+{"id":"Q22","split":"test","answerable":true,"question":"بكام كريم الأساس السائل؟","gold":["P03"]}
+{"id":"Q23","split":"test","answerable":true,"question":"الشحن بكام للقاهرة؟","gold":["SHIP-01"]}
+{"id":"Q24","split":"test","answerable":true,"question":"الطلب SMP-10604 وصل فين؟","gold":["SMP-10604"]}
+{"id":"Q25","split":"test","answerable":true,"question":"منتجاتكم بتتجرب على الحيوانات؟","gold":["FAQ-02"]}
+{"id":"Q26","split":"test","answerable":true,"question":"مقاس شامبو أرغان كام مل؟","gold":["P32"]}
+{"id":"Q27","split":"test","answerable":true,"question":"أقدر أدفع عند الاستلام؟","gold":["PAY-01"]}
+{"id":"Q28","split":"test","answerable":true,"question":"إيه شروط الاستبدال؟","gold":["FAQ-04"]}
+{"id":"Q29","split":"test","answerable":false,"question":"إيه تاريخ إنتاج كريم الريتينول؟","gold":[]}
+{"id":"Q30","split":"test","answerable":false,"question":"بتوظفوا حاليا؟","gold":[]}
+{"id":"Q31","split":"test","answerable":false,"question":"عندكم جفت كارد؟","gold":[]}
+{"id":"Q32","split":"test","answerable":false,"question":"بتعملوا خصم للعرايس؟","gold":[]}
+{"id":"Q33","split":"test","answerable":false,"question":"مين المدير التنفيذي للمتجر؟","gold":[]}
+{"id":"Q34","split":"test","answerable":false,"question":"بتقدموا كورسات مكياج؟","gold":[]}
+{"id":"Q35","split":"test","answerable":false,"question":"عندكم عدسات لاصقة؟","gold":[]}
+{"id":"Q36","split":"test","answerable":false,"question":"رقم التسجيل الضريبي بتاعكم كام؟","gold":[]}
