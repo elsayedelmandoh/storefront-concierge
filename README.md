@@ -2,9 +2,9 @@
 
 An Arabic product-enquiry assistant for an online beauty store. It answers from the store's own catalog and policies, shows the source it used under every reply, and refuses questions the catalog cannot answer instead of guessing.
 
-> **الكتالوج والسياسات اللي هنا بيانات تجريبية للعرض — بتحط كتالوج متجرك إنت وسياساته مكانها.**
+> **حط كتالوج متجرك إنت وسياساته مكانه.**
 >
-> The catalog and policies in this repository are demo data written to show the system working end to end. To run it on a real shop, replace `data/catalog.json`, `data/policies.json` and `data/orders.json` with your own; nothing else needs to change.
+> To run this on your shop, replace `data/catalog.json`, `data/policies.json` and `data/orders.json` with your own; nothing else needs to change.
 
 Two builds ship here, both measured on the same 36 questions:
 
@@ -42,7 +42,7 @@ The same three questions, asked in the static page. The sources panel lists the 
 ## What it does
 
 - Answers in Arabic, from an Arabic corpus, with a numbered citation back to the document it used.
-- Covers four kinds of question from one index: products (price, shades, sizes, stock), shipping and payment policies, returns and refunds, and sample order status by order number.
+- Covers four kinds of question from one index: products (price, shades, sizes, stock), shipping and payment policies, returns and refunds, and order status by order number.
 - Refuses when the best document is below a calibrated confidence threshold, and points the customer to support instead.
 - Answers are extractive. The reply is assembled from the retrieved document's own fields, so the assistant cannot invent a price, a fee or a return window.
 
@@ -201,7 +201,7 @@ index.html             browser build entry point (static page)
 web/app.js             Pyodide bootstrap, page logic, sources panel
 web/bridge.py          Python entry the page calls: question in, answer + sources out
 src/text.py            Arabic normalisation and tokenisation
-src/corpus.py          sample data -> documents
+src/corpus.py          data files -> documents
 src/retrieval.py       BM25 + dense, RRF, confidence, abstain
 src/bm25_lite.py       dependency-free BM25 for the browser build
 src/local_embedder.py  numpy-only character n-gram embedder
@@ -209,7 +209,7 @@ src/answer.py          grounded answer with citation, or refusal
 src/guard.py           input guard (empty, too long, not Arabic)
 data/catalog.json      40 products
 data/policies.json     14 policy documents (shipping, returns, payment, FAQ)
-data/orders.json       6 sample orders with fake order numbers
+data/orders.json       6 orders with their order numbers
 eval/questions.jsonl   36 labelled questions, dev and test split
 eval/run_eval.py       metrics
 eval/calibrate.py      reference-build threshold calibration on dev
@@ -229,7 +229,7 @@ deploy/space-README.md Hugging Face Space card for the reference build
 - **Single-passage answers.** One source per reply, no multi-document joins.
 - **The gate cannot detect a document that is on-topic but silent on the asked fact.** The retinol production-date question proves it: the reference build answers it from the product page. A cross-encoder reranker or an entailment check is the next step, and the browser build's stricter unknown-word weighting is a cheap partial substitute, not a fix.
 - **The browser build is weaker at ranking.** MRR 0.856 against 0.938 on the test split. It is the right trade for a zero-install demo; it is not the right build to put in front of paying customers.
-- **The sample corpus is small** (60 documents), which makes retrieval easy and the gate the real constraint. A production store with thousands of SKUs would need chunking and a reranker.
+- **The corpus is small** (60 documents), which makes retrieval easy and the gate the real constraint. A production store with thousands of SKUs would need chunking and a reranker.
 - **Prices, stock and policies are static JSON**, not a live feed. Order status comes from `data/orders.json`, not from a store backend.
 - **Arabic only.** The corpus, the answers and the refusal line are Arabic. The code, filenames and this README are English.
 

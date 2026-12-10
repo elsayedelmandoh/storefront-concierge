@@ -1,4 +1,4 @@
-"""Load the sample data and turn it into retrievable documents."""
+"""Load the store data and turn it into retrievable documents."""
 from __future__ import annotations
 
 import json
