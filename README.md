@@ -13,7 +13,7 @@ This is a working reference build for the Storefront Concierge gig: the same ret
 - Answers in Arabic, from an Arabic corpus, with a numbered citation back to the document it used.
 - Covers four kinds of question from one index: products (price, shades, sizes, stock), shipping and payment policies, returns and refunds, and sample order status by order number.
 - Refuses when the best document is below a calibrated confidence threshold, and points the customer to support instead.
-- Runs on CPU with a 118M-parameter embedding model, so a free Hugging Face Space is enough.
+- Runs on CPU with a 118M-parameter embedding model: no GPU, no external API, no per-query cost.
 
 ## How it works
 
