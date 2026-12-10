@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>eval probe</title></head>
+<body><pre id="out">starting</pre>
+<script>
+const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
+const FILES = [
+  "src/__init__.py", "src/text.py", "src/corpus.py", "src/bm25_lite.py",
+  "src/retrieval.py", "src/local_embedder.py", "src/answer.py", "src/guard.py",
+  "data/catalog.json", "data/policies.json", "data/orders.json",
+  "web/bridge.py",
+];
+const out = document.getElementById("out");
+const log = (s) => { out.textContent = s; };
+(async () => {
+  try {
+    await new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = PYODIDE_URL + "pyodide.js";
+      s.onload = res; s.onerror = () => rej(new Error("pyodide.js"));
+      document.head.appendChild(s);
+    });
+    const py = await loadPyodide({ indexURL: PYODIDE_URL });
+    await py.loadPackage("numpy");
+    log("STEP pyodide ready");
+    const ROOT = "/home/pyodide/app";
+    for (const d of ["src", "data", "web"]) py.FS.mkdirTree(ROOT + "/" + d);
+    for (const p of FILES) {
+      const r = await fetch(p);
+      if (!r.ok) throw new Error(p + ": " + r.status);
+      const target = p === "web/bridge.py" ? ROOT + "/bridge.py" : ROOT + "/" + p;
+      py.FS.writeFile(target, await r.text());
+    }
+    log("STEP files written");
+    py.runPython("import os,sys\nos.chdir('" + ROOT + "')\nsys.path.insert(0,'" + ROOT + "')");
+    const t0 = Date.now();
+    py.runPython("import bridge");
+    const build = Date.now() - t0;
+    log("STEP bridge imported in " + build + "ms");
+    const qs = (await (await fetch("eval/questions.jsonl")).text())
+      .split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
+    const rows = [];
+    for (let i = 0; i < qs.length; i++) {
+      const q = qs[i];
+      const data = JSON.parse(py.runPython("bridge.ask(" + JSON.stringify(q.question) + ")"));
+      rows.push({ id: q.id, split: q.split, answerable: q.answerable,
+                  abstained: data.abstained,
+                  top: data.sources.length ? data.sources[0].doc_id : null });
+      log("STEP " + (i + 1) + "/" + qs.length);
+    }
+    const numpyVersion = py.runPython("import numpy; numpy.__version__");
+    log("DONE " + JSON.stringify({ numpy: numpyVersion, build_ms: build, rows: rows }));
+  } catch (e) {
+    log("FAIL " + (e && e.message ? e.message : String(e)));
+  }
+})();
+</script></body></html>

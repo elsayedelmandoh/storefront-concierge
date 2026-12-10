@@ -125,6 +125,8 @@ Reproduce either:
 python -m eval.report              # reference build: calibrate on dev, print dev / test / all
 python -m eval.run_eval --split test --show-errors
 python -m eval.calibrate_browser   # browser stack: sweep and report every split
+python scripts/eval_in_browser.py  # run all 36 questions inside Pyodide in a real Chrome
+                                   # and diff every decision against eval/results_browser.json
 ```
 
 ## Run it locally
