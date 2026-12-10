@@ -11,6 +11,8 @@ Two builds ship here, both measured on the same 36 questions:
 - **Reference build** (`app.py`): PyTorch, `intfloat/multilingual-e5-small`, served by Gradio. The strongest numbers, needs a Python process and a 470 MB model download.
 - **Browser build** (`index.html` + `web/`): the same retrieval, citation and abstain logic running in the page through Pyodide. No server, no model download, no API key. The page downloads about 11 MB of WebAssembly and numpy once, then answers locally.
 
+  **Live:** https://elsayedelmandoh-storefront-concierge.static.hf.space/
+
 ## What it looks like
 
 ### Reference build (Gradio)
@@ -173,6 +175,10 @@ api.upload_folder(folder_path=".", repo_id="<user>/storefront-concierge",
 Then replace the uploaded `README.md` with `deploy/space-README.md`, which carries the Space front matter.
 
 The reference build is **not** hosted there. As of December 2026, Gradio and Docker Spaces on Hugging Face's free `cpu-basic` tier require a PRO plan: the API refuses the create call with `402 Payment Required`. The browser build has no such requirement, because a static Space runs no Python on the server.
+
+### Hugging Face static Space (the browser build, live)
+
+https://elsayedelmandoh-storefront-concierge.static.hf.space/ — a static Space holding `index.html`, `web/`, `src/` and `data/`. Free, no card, no plan. Create one the same way with `space_sdk="static"` and upload those four paths.
 
 ## Tests
 
