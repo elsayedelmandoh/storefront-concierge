@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساعد المتجر</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #ffffff;
+    --panel: #f9fafb; --primary: #f97316; --primary-ink: #ffffff; --refused: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+    line-height: 1.85;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; }
+  h1 { font-size: 1.9rem; margin: 0 0 8px; }
+  .lead { margin: 0 0 12px; color: #374151; }
+  .note {
+    margin: 0 0 22px; padding: 12px 14px; background: var(--panel);
+    border-right: 4px solid var(--line); border-radius: 8px; color: #374151; font-size: .95rem;
+  }
+  .grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  label { display: block; font-size: .9rem; color: var(--muted); margin-bottom: 6px; }
+  textarea {
+    width: 100%; resize: vertical; min-height: 66px; padding: 12px 14px; font: inherit;
+    color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  }
+  textarea:focus { outline: 2px solid #fdba74; outline-offset: 1px; }
+  .row { display: flex; gap: 10px; margin-top: 12px; }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--line); padding: 10px 22px; cursor: pointer; background: #fff; color: var(--ink); }
+  button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); font-weight: 600; }
+  button.primary:disabled { opacity: .55; cursor: progress; }
+  h2 { font-size: .95rem; color: var(--muted); font-weight: 600; margin: 0 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { text-align: right; padding: 8px 12px; font-size: .92rem; background: #fff; }
+  .chip:hover { border-color: #fdba74; }
+  .answer {
+    margin-top: 22px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px;
+    background: #fff; font-size: 1.02rem;
+  }
+  .answer p { margin: 0 0 10px; }
+  .answer.refused { color: var(--refused); border-color: #fcd34d; background: #fffbeb; }
+  details { margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  summary { cursor: pointer; padding: 12px 16px; color: #374151; }
+  #sources { padding: 0 16px 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); font-size: .9rem; margin: 0 0 8px; }
+  .status { margin-top: 18px; color: var(--muted); font-size: .95rem; }
+  .status.busy::after { content: " ⏳"; }
+  footer { margin-top: 28px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>مساعد المتجر</h1>
+  <p class="lead">
+    اسأل عن أي منتج أو سعر أو مقاس أو شحن أو استرجاع أو حالة طلب. المساعد بيجاوب من كتالوج
+    المتجر وسياساته بس، وبيوضح المصدر تحت كل رد. لو الإجابة مش موجودة في الكتالوج، بيقول كده
+    ومش بيخمّن.
+  </p>
+  <p class="note">الكتالوج والسياسات اللي هنا بيانات تجريبية للعرض — بتحط كتالوج متجرك إنت وسياساته مكانها.</p>
+
+  <div class="grid">
+    <section class="panel">
+      <label for="q">سؤالك</label>
+      <textarea id="q" rows="2" placeholder="مثال: الشحن بكام للقاهرة؟"></textarea>
+      <div class="row">
+        <button id="ask" class="primary">اسأل</button>
+        <button id="clear">مسح</button>
+      </div>
+    </section>
+    <aside class="panel">
+      <h2>أسئلة جاهزة</h2>
+      <div class="chips" id="chips"></div>
+    </aside>
+  </div>
+
+  <section id="answer" class="answer" hidden></section>
+
+  <details id="sourcesBox">
+    <summary>المصادر اللي استخدمها المساعد</summary>
+    <div id="sources"></div>
+  </details>
+
+  <p id="status" class="status">بيتجهز المساعد، ثواني...</p>
+
+  <footer>المساعد بيشتغل بالكامل جوه المتصفح: مفيش سيرفر ولا موديل بيتحمّل.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script src="web/app.js"></script>
+</body>
+</html>

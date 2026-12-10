@@ -3,4 +3,4 @@ __pycache__/
 .venv/
 .env
 eval/results_local.json
-screenshots/*.tmp
+screenshots/

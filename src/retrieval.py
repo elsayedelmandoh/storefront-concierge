@@ -17,7 +17,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
-from rank_bm25 import BM25Okapi
+try:                                            # the browser build has no rank_bm25
+    from rank_bm25 import BM25Okapi as _BM25
+except ImportError:                             # pragma: no cover - Pyodide path
+    from .bm25_lite import BM25Lite as _BM25
 
 from .corpus import Doc
 from .text import tokenize
@@ -54,6 +57,7 @@ class HybridRetriever:
         dense_ceil: float = DEFAULT_CEIL,
         abstain_threshold: float = ABSTAIN_THRESHOLD,
         embedder=None,
+        unknown_term_weight: float = UNKNOWN_TERM_WEIGHT,
     ):
         if not docs:
             raise ValueError("no documents to index")
@@ -61,10 +65,11 @@ class HybridRetriever:
         self.dense_floor = dense_floor
         self.dense_ceil = dense_ceil
         self.abstain_threshold = abstain_threshold
+        self.unknown_term_weight = unknown_term_weight
 
         self.doc_tokens = [tokenize(d.index_text) for d in docs]
         self.doc_token_sets = [set(t) for t in self.doc_tokens]
-        self.bm25 = BM25Okapi(self.doc_tokens)
+        self.bm25 = _BM25(self.doc_tokens)
         self.idf = self.bm25.idf
 
         self.embedder = embedder or self._load_embedder(model_name)
@@ -96,7 +101,7 @@ class HybridRetriever:
         mean_known = float(np.mean([self.idf[t] for t in known])) if known else 1.0
         out = {}
         for t in unique:
-            w = float(self.idf.get(t, UNKNOWN_TERM_WEIGHT * mean_known))
+            w = float(self.idf.get(t, self.unknown_term_weight * mean_known))
             if any(ch.isdigit() for ch in t):
                 w *= DIGIT_TOKEN_WEIGHT
             out[t] = w
