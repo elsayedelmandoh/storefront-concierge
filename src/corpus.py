@@ -21,7 +21,9 @@ class Doc:
         return self.text if self.title in self.text else f"{self.title}. {self.text}"
 
     def label(self) -> str:
-        kind = {"product": "منتج", "policy": "سياسة", "order": "طلب"}[self.doc_type]
+        if self.doc_type == "order":
+            return f"طلب {self.doc_id} — {self.meta['status']}"
+        kind = {"product": "منتج", "policy": "سياسة"}[self.doc_type]
         return f"{kind} {self.doc_id} — {self.title}"
 
 
