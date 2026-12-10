@@ -4,7 +4,7 @@ An Arabic product-enquiry assistant for an online beauty store. It answers from 
 
 > **The catalog in this repository is a synthetic sample, written to demonstrate the system.** There is no real brand, no real product, no real customer and no client data in it. The products, prices, shipping zones, return rules and order numbers are invented for the demo. Nothing here describes any real shop's terms.
 
-This is a working reference build for the Storefront Concierge gig: the same retrieval, citation and abstain behaviour a store would get, running on a free CPU-only host.
+This is a working reference build for the Storefront Concierge gig: the same retrieval, citation and abstain behaviour a store would get, running on CPU only.
 
 ![The demo answering a price question in Arabic](screenshots/demo-product.png)
 
