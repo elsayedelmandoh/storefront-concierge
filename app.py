@@ -6,11 +6,17 @@ instead of guessed.
 """
 from __future__ import annotations
 
+import logging
+import os
+
 import gradio as gr
 
-from src.answer import ABSTAIN, answer_question
+from src.answer import answer_question
 from src.corpus import load_docs
+from src.guard import FAILED, clean_question, input_problem
 from src.retrieval import HybridRetriever
+
+logging.basicConfig(level=logging.INFO)
 
 RETRIEVER = HybridRetriever(load_docs("data"))
 
@@ -27,15 +33,20 @@ EXAMPLES = [
     "أقدر أرجّع ماسكارا مفتوحة؟",
     "حالة طلب SMP-10577 إيه؟",
     "بتقبلوا دفع بالكارت؟",
-    "مدة صلاحية كريم الريتينول بعد الفتح كام شهر؟",
+    "بتوظفوا حاليا؟",
 ]
 
 
 def ask(question: str) -> tuple[str, str]:
-    question = (question or "").strip()
-    if not question:
-        return "اكتب سؤالك الأول.", ""
-    result = answer_question(question, RETRIEVER)
+    cleaned = clean_question(question)
+    problem = input_problem(cleaned)
+    if problem:
+        return problem, ""
+    try:
+        result = answer_question(cleaned, RETRIEVER)
+    except Exception:                      # never show a stack trace to a customer
+        logging.exception("answer failed")
+        return FAILED, ""
     rows = ["| # | المستند | النوع | درجة الثقة |", "|---|---|---|---|"]
     for hit in result.hits[:5]:
         rows.append(f"| {hit.rank} | {hit.doc.doc_id} — {hit.doc.title} | {hit.doc.doc_type} "
@@ -72,4 +83,5 @@ with gr.Blocks(css=CSS, title="مساعد المتجر") as demo:
     clear.click(lambda: ("", "", ""), outputs=[question, answer, sources])
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(server_name=os.getenv("GRADIO_SERVER_NAME", "127.0.0.1"),
+                server_port=int(os.getenv("GRADIO_SERVER_PORT", "7860")))

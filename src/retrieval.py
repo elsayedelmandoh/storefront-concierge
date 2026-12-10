@@ -29,6 +29,7 @@ PASSAGE_PREFIX = "passage: "
 RRF_K = 60
 DEFAULT_FLOOR = 0.55
 DEFAULT_CEIL = 0.85
+ABSTAIN_THRESHOLD = 0.80   # calibrated on the dev split, see eval/calibrate.py
 DIGIT_TOKEN_WEIGHT = 3.0   # identifiers such as order numbers are highly specific
 UNKNOWN_TERM_WEIGHT = 0.4  # an unseen word is usually intent, not content
 
@@ -51,7 +52,7 @@ class HybridRetriever:
         model_name: str = DEFAULT_MODEL,
         dense_floor: float = DEFAULT_FLOOR,
         dense_ceil: float = DEFAULT_CEIL,
-        abstain_threshold: float = 0.62,
+        abstain_threshold: float = ABSTAIN_THRESHOLD,
         embedder=None,
     ):
         if not docs:

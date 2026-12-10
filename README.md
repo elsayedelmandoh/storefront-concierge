@@ -64,6 +64,42 @@ python app.py            # http://127.0.0.1:7860
 
 First start downloads the embedding model (about 470 MB) and takes roughly 15 seconds on a laptop CPU. After that, a query takes well under a second.
 
+## Deploy
+
+### Docker or any container host
+
+```bash
+docker build -t storefront-concierge .
+docker run -p 7860:7860 storefront-concierge
+```
+
+The image installs the runtime requirements, downloads the embedding model on first start and serves the app on port 7860. `GRADIO_SERVER_NAME` and `GRADIO_SERVER_PORT` control where it binds.
+
+### Hugging Face Space
+
+`deploy/space-README.md` is the Space card for this app (title, SDK, entry point). To publish:
+
+```python
+from huggingface_hub import HfApi
+api = HfApi()                                   # needs a token with write access
+api.create_repo("<user>/storefront-concierge", repo_type="space", space_sdk="gradio", exist_ok=True)
+api.upload_folder(folder_path=".", repo_id="<user>/storefront-concierge",
+                  repo_type="space", ignore_patterns=[".git", "__pycache__", "tests"])
+```
+
+Then replace the uploaded `README.md` with `deploy/space-README.md`, which carries the Space front matter.
+
+**This build is not hosted there.** As of December 2026, Gradio and Docker Spaces on Hugging Face's free `cpu-basic` tier require a PRO plan: the API refuses the create call with `402 Payment Required`. The app runs on CPU and needs no GPU, so any free Python host works, and the Space is one command away on a paid plan. Everything in this repository was verified by running it locally.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q          # 33 tests
+```
+
+They cover Arabic normalisation and tokenisation, document loading, retrieval ranking for products, policies and order numbers, the abstain gate in both directions, citation formatting, and the UI entry point with empty, punctuation-only, English, overlong and out-of-scope input. The UI tests exist because a stranger will type something nobody planned for, and the app has to answer it cleanly instead of raising.
+
 ## Layout
 
 ```
@@ -79,6 +115,9 @@ eval/questions.jsonl   36 labelled questions, dev and test split
 eval/run_eval.py       metrics
 eval/calibrate.py      threshold calibration on dev
 eval/report.py         one run: calibrate, then report every split
+tests/                 33 pytest tests
+Dockerfile             container build for any host
+deploy/space-README.md Hugging Face Space card
 screenshots/           the demo answering, including a refusal
 ```
 
