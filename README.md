@@ -149,6 +149,8 @@ python -m http.server 8000    # http://127.0.0.1:8000/
 
 The page loads Pyodide and numpy from a CDN (about 11 MB, cached after the first visit), writes the Python sources into its own virtual filesystem, and answers in the page. No install, no server-side Python, no API key, no cost per query.
 
+Pyodide is pinned in `web/app.js`. It has to be **0.28.3 or newer**: 0.27.7 fails to boot on Chrome 157 and the page shows the "cannot run in this browser" message instead of the assistant.
+
 ## Deploy
 
 ### Docker or any container host

@@ -1,4 +1,4 @@
-const PYODIDE_VERSION = "0.27.7";
+const PYODIDE_VERSION = "0.28.3";
 const PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 const PY_FILES = [
   "src/__init__.py", "src/text.py", "src/corpus.py", "src/bm25_lite.py",
