@@ -48,8 +48,23 @@ function renderSources(sources, note) {
     `<tbody>${rows}</tbody></table>`;
 }
 
+// The runtime version lives in PYODIDE_VERSION only. Loading pyodide.js from a
+// hard-coded tag in the page lets the glue and the wasm drift apart, which fails
+// at WebAssembly.instantiate with an import mismatch.
+function loadRuntime() {
+  return new Promise((resolve, reject) => {
+    if (window.loadPyodide) return resolve();
+    const s = document.createElement("script");
+    s.src = `${PYODIDE_URL}pyodide.js`;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error(`could not load ${s.src}`));
+    document.head.appendChild(s);
+  });
+}
+
 async function boot() {
   setStatus("بيتجهز المساعد، ثواني...", true);
+  await loadRuntime();
   const pyodide = await loadPyodide({ indexURL: PYODIDE_URL });
   await pyodide.loadPackage("numpy");
 
