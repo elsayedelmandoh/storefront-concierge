@@ -232,6 +232,7 @@ deploy/space-README.md Hugging Face Space card for the reference build
 - **The corpus is small** (60 documents), which makes retrieval easy and the gate the real constraint. A production store with thousands of SKUs would need chunking and a reranker.
 - **Prices, stock and policies are static JSON**, not a live feed. Order status comes from `data/orders.json`, not from a store backend.
 - **Arabic only.** The corpus, the answers and the refusal line are Arabic. The code, filenames and this README are English.
+- **The numbers predate one policy edit.** The evaluation was run before a later change to the shipping-policy wording (SHIP-04, order tracking) and to the corpus note, so the figures are the measured state at that time, not a fresh reproduction against the data as it stands now.
 
 ## Author
 
