@@ -19,6 +19,8 @@ Two builds ship here, both measured on the same 36 questions:
 
 Asking a price question. The reply is built from the product document and carries its citation:
 
+![الشاشة كما تظهر على الموقع: سؤال السعر مع جدول المصادر ودرجات الثقة](docs/images/site-card-figure.png)
+
 ![الرد على سؤال عن سعر أحمر الشفاه المطفي مع المصدر](docs/images/gradio-product.png)
 
 Order status by order number, answered from the order record:
