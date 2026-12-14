@@ -13,6 +13,10 @@ Two builds ship here, both measured on the same 36 questions:
 
   **Live:** https://elsayedelmandoh-storefront-concierge.static.hf.space/
 
+## Demo
+
+Also on YouTube: [Storefront Concierge — Arabic storefront assistant demo](https://youtu.be/wEoAWem2O2s).
+
 ## What it looks like
 
 ### Reference build (Gradio)
